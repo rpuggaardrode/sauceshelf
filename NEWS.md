@@ -1,3 +1,7 @@
+## Version 0.1.5
+
+* Copying over [fixes to the PraatSauce code](https://github.com/kirbyj/praatsauce/commit/c8faea65741ece6f2beb354b02d174eb0f929c23)
+
 ## Version 0.1.4
 
 * Added `removeExisting` argument to `sauce2ssff()`, which removes any existing SSFF files with the `.sauce` extension before adding new ones to the EMU database.
