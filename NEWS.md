@@ -1,3 +1,7 @@
+## Version 0.1.6
+
+* Copying over [fixes to the PraatSauec code](https://github.com/kirbyj/praatsauce/commit/315c80e63918a8a7e362e5fde84cc3be4a635ae6)
+
 ## Version 0.1.5
 
 * Copying over [fixes to the PraatSauce code](https://github.com/kirbyj/praatsauce/commit/c8faea65741ece6f2beb354b02d174eb0f929c23)
