@@ -18,7 +18,8 @@
 #' sauce <- praatsauce_load(datapath)
 praatsauce_load <- function(fileLoc, useTextGrid = FALSE, emuDB = FALSE,
                             na_output = NA) {
-  out <- utils::read.table(fileLoc, sep = '\t', header=T)
+  enc <- readr::guess_encoding(fileLoc)$encoding[1]
+  out <- utils::read.table(fileLoc, sep = '\t', header=T, fileEncoding = enc)
   out[] <- lapply(out, gsub, pattern = '--undefined--', replacement = na_output)
   out[out==0] <- na_output
   out$t <- as.numeric(out$t)

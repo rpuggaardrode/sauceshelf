@@ -1,6 +1,11 @@
+## Version 0.1.7 
+
+* Copying over [fixes to the PraatSauce code](https://github.com/kirbyj/praatsauce/commit/53f6b8b22613281bc5803ff281350cb6d783017e)
+* Implemented a file encoding check in `praatsauce_load()`.
+
 ## Version 0.1.6
 
-* Copying over [fixes to the PraatSauec code](https://github.com/kirbyj/praatsauce/commit/315c80e63918a8a7e362e5fde84cc3be4a635ae6)
+* Copying over [fixes to the PraatSauce code](https://github.com/kirbyj/praatsauce/commit/315c80e63918a8a7e362e5fde84cc3be4a635ae6)
 
 ## Version 0.1.5
 
