@@ -1,5 +1,5 @@
 ## Version 0.1.8
-* Copying over fixes to the PraatSauce code, and in line with those fixes added new parameter `soundExt` to `praatsauce()`
+* Copying over [fixes to the PraatSauce code](https://github.com/kirbyj/praatsauce/commit/a67e4554abc00ab1c7e52f16e0f7eb89dd7f6751), and in line with those fixes added new parameter `soundExt` to `praatsauce()`
 
 ## Version 0.1.7 
 
