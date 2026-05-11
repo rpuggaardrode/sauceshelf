@@ -8,6 +8,7 @@ praatsauce_makeParams(
   inputDir,
   outputDir = tempdir(),
   outputFile = "out.tsv",
+  soundExt = "wav",
   channel = 1,
   intervalEquidistant = FALSE,
   intervalFixed = 0.005,
@@ -71,6 +72,8 @@ Alternatively, this can be the handle of a loaded EMU database.}
 output file. Default is to store it in a temporary directory.}
 
 \item{outputFile}{String giving the name of the PraatSauce output file.}
+
+\item{soundExt}{String giving the sound file extension. Default is `wav`.}
 
 \item{channel}{Integer; if the audio has multiple channels, which one should
 be extracted and used for analysis? Default is `1`.}

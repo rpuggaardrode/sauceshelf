@@ -11,6 +11,8 @@
 #' @param outputDir String giving the location of a directory to store the
 #' output file. Default is to store it in a temporary directory.
 #' @param outputFile String giving the name of the PraatSauce output file.
+#' Default is `out.tsv`.
+#' @param soundExt String giving the sound file extension. Default is `wav`.
 #' @param channel Integer; if the audio has multiple channels, which one should
 #' be extracted and used for analysis? Default is `1`.
 #' @param intervalEquidistant Integer; if measures should be taken at
@@ -148,9 +150,9 @@
 #' sauce <- praatsauce(datapath)
 #' }
 praatsauce <- function(inputDir, outputDir = tempdir(), outputFile = 'out.tsv',
-                       channel = 1, intervalEquidistant = FALSE,
-                       intervalFixed = 0.005, pitch = TRUE, formant = TRUE,
-                       harmonicAmplitude = TRUE,
+                       soundExt = 'wav', channel = 1,
+                       intervalEquidistant = FALSE, intervalFixed = 0.005,
+                       pitch = TRUE, formant = TRUE, harmonicAmplitude = TRUE,
                        harmonicAmplitudeUncorrected = TRUE,
                        bw = TRUE, bwHawksMiller = TRUE, slope = TRUE,
                        slopeUncorrected = TRUE, cpp = TRUE, hnr = TRUE,
@@ -203,7 +205,7 @@ praatsauce <- function(inputDir, outputDir = tempdir(), outputFile = 'out.tsv',
     writeLines(fl, con=filelist)
   }
 
-  praatsauce_makeParams(inputDir, outputDir, outputFile, channel,
+  praatsauce_makeParams(inputDir, outputDir, outputFile, soundExt, channel,
                         intervalEquidistant, intervalFixed, pitch, formant,
                         harmonicAmplitude, harmonicAmplitudeUncorrected, bw,
                         bwHawksMiller, slope, slopeUncorrected, cpp, hnr,

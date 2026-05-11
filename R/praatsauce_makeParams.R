@@ -11,6 +11,7 @@
 #' @param outputDir String giving the location of a directory to store the
 #' output file. Default is to store it in a temporary directory.
 #' @param outputFile String giving the name of the PraatSauce output file.
+#' @param soundExt String giving the sound file extension. Default is `wav`.
 #' @param channel Integer; if the audio has multiple channels, which one should
 #' be extracted and used for analysis? Default is `1`.
 #' @param intervalEquidistant Integer; if measures should be taken at
@@ -132,8 +133,8 @@
 #' @examples
 #' # not right now
 praatsauce_makeParams <- function(inputDir, outputDir = tempdir(),
-                                  outputFile = 'out.tsv', channel = 1,
-                                  intervalEquidistant = FALSE,
+                                  outputFile = 'out.tsv', soundExt = 'wav',
+                                  channel = 1, intervalEquidistant = FALSE,
                                   intervalFixed = 0.005, pitch = TRUE,
                                   formant = TRUE, harmonicAmplitude = TRUE,
                                   harmonicAmplitudeUncorrected = TRUE,
@@ -183,7 +184,7 @@ praatsauce_makeParams <- function(inputDir, outputDir = tempdir(),
   if (is.null(filelist)) filelist <- 0
 
   p <- data.frame(
-    variable = c('inputDir', 'outputDir', 'outputFile', 'channel',
+    variable = c('inputDir', 'outputDir', 'outputFile', 'soundExt', 'channel',
                  'intervalEquidistant', 'intervalFixed', 'pitch', 'formant',
                  'harmonicAmplitude', 'harmonicAmplitudeUncorrected', 'bw',
                  'bwHawksMiller', 'slope', 'slopeUncorrected', 'cpp', 'hnr',
@@ -197,7 +198,7 @@ praatsauce_makeParams <- function(inputDir, outputDir = tempdir(),
                  'pitchRead', 'pitchReadDir', 'formantSave', 'formantSaveDir',
                  'formantRead', 'formantReadDir', 'useTextGrid', 'tgDir',
                  'filelist', 'intervalTier', 'includeTheseLabels', 'verbose'),
-    input = c(inputDir, outputDir, outputFile, channel,
+    input = c(inputDir, outputDir, outputFile, soundExt, channel,
               as.numeric(intervalEquidistant), as.numeric(intervalFixed),
               as.numeric(pitch),
               as.numeric(formant), as.numeric(harmonicAmplitude),
