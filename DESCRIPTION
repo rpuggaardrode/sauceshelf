@@ -1,7 +1,7 @@
 Package: sauceshelf
 Type: Package
 Title: Analyze voice quality with various source algorithms
-Version: 0.1.9
+Version: 0.1.10
 Authors@R: 
     person("Rasmus", "Puggaard-Rode", 
     email = "rasmus.puggaard-rode@ling-phil.ox.ac.uk", 
@@ -19,6 +19,7 @@ RoxygenNote: 7.3.3
 Imports: 
     emuR,
     readr,
+    reapeR,
     rlang,
     scales,
     signal,
@@ -27,7 +28,3 @@ Imports:
     tuneR,
     utils,
     wrassp
-Suggests:
-    reapeR
-Remotes:
-    rpuggaardrode/reapeR

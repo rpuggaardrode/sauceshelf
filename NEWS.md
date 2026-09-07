@@ -1,3 +1,8 @@
+## Version 0.1.10
+* Fixed bug in `mixedsauce()` introduced by breaking changes to the `reapeR` library.
+* Added `reapeR` as a regular imported library, since it's now on CRAN.
+* Improved error handling when `praatsauce()` fails to create an output file.
+
 ## Version 0.1.9
 * Copying over [fixes to the PraatSauce code](https://github.com/kirbyj/praatsauce/commit/83d6662973290889362115c321a1322f466f5a81)
 

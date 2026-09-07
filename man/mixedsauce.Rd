@@ -24,7 +24,6 @@ mixedsauce(
   maxNumFormants = 5,
   bw_hawksMiller = TRUE,
   recursive = FALSE,
-  reaperPath = NULL,
   ...
 )
 }
@@ -96,10 +95,6 @@ returned.}
 
 \item{recursive}{Logical; should sound files in subdirectories of
 `inputDir` be analyzed? Default is `FALSE`.}
-
-\item{reaperPath}{String giving the path to a REAPER installation on the
-computer. Default is `NULL`; it is assumed that REAPER is installed along
-with the `reapeR` library.}
 
 \item{...}{Further arguments passed to [praatsauce].}
 }

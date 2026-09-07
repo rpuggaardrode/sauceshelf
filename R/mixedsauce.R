@@ -53,9 +53,6 @@
 #' returned.
 #' @param recursive Logical; should sound files in subdirectories of
 #' `inputDir` be analyzed? Default is `FALSE`.
-#' @param reaperPath String giving the path to a REAPER installation on the
-#' computer. Default is `NULL`; it is assumed that REAPER is installed along
-#' with the `reapeR` library.
 #' @param ... Further arguments passed to [praatsauce].
 #'
 #' @return Data frame with the specified measures.
@@ -71,8 +68,7 @@ mixedsauce <- function(inputDir, pitch = 'praat', formant = 'praat', bw = 'emu',
                        intensity = 'praat', soe = 'emu',
                        intervalFixed = 0.005, f0min = 50, f0max = 300,
                        windowLength = 0.025, maxNumFormants = 5,
-                       bw_hawksMiller = TRUE, recursive = FALSE,
-                       reaperPath = NULL, ...) {
+                       bw_hawksMiller = TRUE, recursive = FALSE, ...) {
 
   if (inherits(inputDir, 'emuDBhandle')) {
     inputDir <- inputDir$basePath
@@ -86,7 +82,7 @@ mixedsauce <- function(inputDir, pitch = 'praat', formant = 'praat', bw = 'emu',
     ro <- file.path(tempdir(), 'reaper')
     dir.create(ro)
     tmp <- reapeR::reaper_bulk(inputDir, output = 'pitch', f0min = f0min,
-                       f0max = f0max, exePath = reaperPath,
+                       f0max = f0max,
                        interval = intervalFixed,
                        praat_output = TRUE, praat_output_dir = ro)
     pitchRead <- TRUE
