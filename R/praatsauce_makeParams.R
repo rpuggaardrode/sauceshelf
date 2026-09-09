@@ -218,7 +218,7 @@ praatsauce_makeParams <- function(inputDir, outputDir = tempdir(),
               pitchReadDir, as.numeric(formantSave), formantSaveDir,
               as.numeric(formantRead), formantReadDir,
               as.numeric(useTextGrid), tgDir,
-              filelist, intervalTier, includeTheseLabels, 0)
+              filelist, intervalTier, includeTheseLabels, 1)
   )
 
   utils::write.csv(p, file=fileLoc, row.names=F, quote=F)

@@ -139,6 +139,8 @@
 #' @param recursive Logical; should sound files in subdirectories of
 #' `inputDir` be analyzed? Default is `FALSE`.
 #' @param na_output How should infelicitous values be coded? Default is `NA`.
+#' @param verbose Logical; should status messages be printed to the console?
+#' Default is `TRUE`.
 #'
 #' @return Data frame containing results of chosen measures for each
 #' sound file in `inputDir`.
@@ -173,7 +175,7 @@ praatsauce <- function(inputDir, outputDir = tempdir(), outputFile = 'out.tsv',
                        useTextGrid = FALSE, tgDir = NULL, filelist = 0,
                        intervalTier = 1, includeTheseLabels = '^(?!\\s*$).+',
                        praatLocation = 'praat', os = NULL, recursive = FALSE,
-                       na_output = NA) {
+                       na_output = NA, verbose = TRUE) {
 
   if (inherits(inputDir, 'emuDBhandle')) {
     inputDir <- inputDir$basePath
@@ -250,8 +252,18 @@ praatsauce <- function(inputDir, outputDir = tempdir(), outputFile = 'out.tsv',
     }
   }
 
-  syscall <- paste(praatLocation, '--run', praatsauceLocation, paramsLoc)
-  system(syscall)
+  praatVersion <- strsplit(
+    system(paste(praatLocation, '--utf8 --version'), intern = T),
+    split = ' ')[[1]][2]
+
+  if (utils::compareVersion(praatVersion, '7.0.0') >= 0) {
+    wakePraat <- paste(praatLocation, '--FULL-TRUST')
+  } else {
+    wakePraat <- praatLocation
+  }
+
+  syscall <- paste(wakePraat, '--utf8 --run', praatsauceLocation, paramsLoc)
+  trash <- system(syscall, ignore.stdout = !verbose, ignore.stderr = verbose)
 
   out <- praatsauce_load(file.path(outputDir, outputFile), useTextGrid, emuDB,
                          na_output)

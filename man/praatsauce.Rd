@@ -62,7 +62,8 @@ praatsauce(
   praatLocation = "praat",
   os = NULL,
   recursive = FALSE,
-  na_output = NA
+  na_output = NA,
+  verbose = TRUE
 )
 }
 \arguments{
@@ -259,6 +260,9 @@ will attempt to find Praat in the default location for your operating system.}
 `inputDir` be analyzed? Default is `FALSE`.}
 
 \item{na_output}{How should infelicitous values be coded? Default is `NA`.}
+
+\item{verbose}{Logical; should status messages be printed to the console?
+Default is `TRUE`.}
 }
 \value{
 Data frame containing results of chosen measures for each

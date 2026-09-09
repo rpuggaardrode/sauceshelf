@@ -24,6 +24,7 @@ mixedsauce(
   maxNumFormants = 5,
   bw_hawksMiller = TRUE,
   recursive = FALSE,
+  verbose = TRUE,
   ...
 )
 }
@@ -95,6 +96,9 @@ returned.}
 
 \item{recursive}{Logical; should sound files in subdirectories of
 `inputDir` be analyzed? Default is `FALSE`.}
+
+\item{verbose}{Logical; should status messages be printed to the console?
+Default is `TRUE`.}
 
 \item{...}{Further arguments passed to [praatsauce].}
 }

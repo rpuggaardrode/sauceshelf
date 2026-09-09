@@ -53,6 +53,8 @@
 #' returned.
 #' @param recursive Logical; should sound files in subdirectories of
 #' `inputDir` be analyzed? Default is `FALSE`.
+#' @param verbose Logical; should status messages be printed to the console?
+#' Default is `TRUE`.
 #' @param ... Further arguments passed to [praatsauce].
 #'
 #' @return Data frame with the specified measures.
@@ -68,7 +70,8 @@ mixedsauce <- function(inputDir, pitch = 'praat', formant = 'praat', bw = 'emu',
                        intensity = 'praat', soe = 'emu',
                        intervalFixed = 0.005, f0min = 50, f0max = 300,
                        windowLength = 0.025, maxNumFormants = 5,
-                       bw_hawksMiller = TRUE, recursive = FALSE, ...) {
+                       bw_hawksMiller = TRUE, recursive = FALSE,
+                       verbose = TRUE, ...) {
 
   if (inherits(inputDir, 'emuDBhandle')) {
     inputDir <- inputDir$basePath
@@ -76,9 +79,7 @@ mixedsauce <- function(inputDir, pitch = 'praat', formant = 'praat', bw = 'emu',
   }
 
   if (pitch == 'reaper') {
-    if (system.file(package='reapeR') == '') stop(paste(
-      'Please install the reapeR library using e.g.',
-      'devtools::install_github("rpuggaardrode/reapeR")'))
+    if (verbose) cat('Calling REAPER\n')
     ro <- file.path(tempdir(), 'reaper')
     dir.create(ro)
     tmp <- reapeR::reaper_bulk(inputDir, output = 'pitch', f0min = f0min,
@@ -108,6 +109,7 @@ mixedsauce <- function(inputDir, pitch = 'praat', formant = 'praat', bw = 'emu',
 
   if (sum(ppitch, pfmt, pbw, pha, pslope, phau, pslopeu, pcpp, phnr,
           prms, psoe) > 1) {
+    if (verbose) cat('Calling praatsauce\n')
     ps <- praatsauce(inputDir, pitch = ppitch, formant = pfmt,
                      harmonicAmplitude = pha, slope = pslope,
                      bw = pbw, harmonicAmplitudeUncorrected = phau,
@@ -117,7 +119,8 @@ mixedsauce <- function(inputDir, pitch = 'praat', formant = 'praat', bw = 'emu',
                      f0max = f0max, windowLength = windowLength,
                      maxNumFormants = maxNumFormants,
                      bwHawksMiller = bw_hawksMiller, pitchRead = pitchRead,
-                     pitchReadDir = pitchReadDir, recursive = recursive, ...)
+                     pitchReadDir = pitchReadDir, recursive = recursive,
+                     verbose = verbose, ...)
     ps$t <- as.numeric(ps$t)
   } else {
     ps <- NULL
@@ -137,6 +140,7 @@ mixedsauce <- function(inputDir, pitch = 'praat', formant = 'praat', bw = 'emu',
 
   if (sum(epitch, efmt, ebw, eha, eslope, ehau, eslopeu, ecpp, ehnr,
           erms, esoe) > 1) {
+    if (verbose) cat('Remaining estimates in R\n')
     out <- emusauce(inputDir, pitch = epitch, formant = efmt,
                     harmonicAmplitude = eha, slope = eslope,
                     bw = ebw, harmonicAmplitudeUncorrected = ehau,

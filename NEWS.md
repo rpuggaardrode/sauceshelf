@@ -1,3 +1,7 @@
+## Version 0.1.11
+* Implemented an automatic Praat version check allowing `praatsauce()` to write files to disk when Praat is version 7 or higher. This fixes issues brought about by breaking changes to Praat.
+* Added parameter `verbose` to `praatsauce()` and `mixedsauce()` after fixing the command line call so Praat can write messages to the console on Windows.
+
 ## Version 0.1.10
 * Fixed bug in `mixedsauce()` introduced by breaking changes to the `reapeR` library.
 * Added `reapeR` as a regular imported library, since it's now on CRAN.
