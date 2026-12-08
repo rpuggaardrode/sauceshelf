@@ -1,7 +1,7 @@
 Package: sauceshelf
 Type: Package
 Title: Analyze voice quality with various source algorithms
-Version: 0.1.11
+Version: 0.1.12
 Authors@R: 
     person("Rasmus", "Puggaard-Rode", 
     email = "rasmus.puggaard-rode@ling-phil.ox.ac.uk", 

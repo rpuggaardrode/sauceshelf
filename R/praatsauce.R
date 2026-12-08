@@ -222,7 +222,7 @@ praatsauce <- function(inputDir, outputDir = tempdir(), outputFile = 'out.tsv',
                         formantSaveDir, formantRead, formantReadDir,
                         useTextGrid, tgDir, filelist, intervalTier,
                         includeTheseLabels)
-  praatsauceLocation <- system.file('extdata/praatsauce/praatsauce.praat',
+  praatsauceLocation <- system.file('extdata/praatsauce/praatSauce.praat',
                                            package='sauceshelf')
   praatsauceLocation <- paste0('"', praatsauceLocation, '"')
   paramsLoc <- file.path(outputDir, 'params.csv')

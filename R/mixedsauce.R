@@ -73,11 +73,6 @@ mixedsauce <- function(inputDir, pitch = 'praat', formant = 'praat', bw = 'emu',
                        bw_hawksMiller = TRUE, recursive = FALSE,
                        verbose = TRUE, ...) {
 
-  if (inherits(inputDir, 'emuDBhandle')) {
-    inputDir <- inputDir$basePath
-    recursive <- TRUE
-  }
-
   if (pitch == 'reaper') {
     if (verbose) cat('Calling REAPER\n')
     ro <- file.path(tempdir(), 'reaper')
@@ -93,6 +88,11 @@ mixedsauce <- function(inputDir, pitch = 'praat', formant = 'praat', bw = 'emu',
   } else {
     pitchRead <- FALSE
     pitchReadDir <- NULL
+  }
+
+  if (inherits(inputDir, 'emuDBhandle')) {
+    inputDir <- inputDir$basePath
+    recursive <- TRUE
   }
 
   ppitch <- ifelse(pitch == 'praat', TRUE, FALSE)
